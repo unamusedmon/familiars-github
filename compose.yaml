@@ -1,0 +1,31 @@
+# Morg approves the read-only root filesystem. Zahra reminds you: only loopback is published.
+services:
+  familiars:
+    build:
+      context: .
+      additional_contexts:
+        familiars-core: ../morg
+    env_file:
+      - .env
+    environment:
+      FAMILIARS_DATA_DIR: /data
+      FAMILIARS_GITHUB_HOST: 0.0.0.0
+      FAMILIARS_GITHUB_PORT: 8080
+      FAMILIARS_GITHUB_PRIVATE_KEY_FILE: /run/secrets/github-app.pem
+    volumes:
+      - familiars-data:/data
+      - ./github-app.pem:/run/secrets/github-app.pem:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    restart: unless-stopped
+
+volumes:
+  familiars-data:

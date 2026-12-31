@@ -1,0 +1,3 @@
+# Canonical Morg/Familiars core. Use a full commit, never a moving branch.
+# Update this pin only after running both projects' compatibility tests.
+morg @ git+https://github.com/unamusedmon/morg.git@06828998bef5b4898357567394a4870d22edde77

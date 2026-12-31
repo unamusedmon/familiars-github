@@ -1,0 +1,18 @@
+# Copy to /etc/familiars-github.env, replace placeholders, and chmod 0600.
+# Zahra would like these to stay private. Morg insists.
+FAMILIARS_GITHUB_APP_ID=123456
+FAMILIARS_GITHUB_OWNER=your-account-login
+FAMILIARS_GITHUB_WEBHOOK_SECRET=replace-with-openssl-rand-hex-32
+# Separate HMAC key for remote deduplication; keep stable across webhook/key rotation.
+FAMILIARS_GITHUB_MARKER_SECRET=replace-with-a-second-openssl-rand-hex-32
+FAMILIARS_GITHUB_PRIVATE_KEY_FILE=/etc/familiars/github-app.pem
+FAMILIARS_DATA_DIR=/var/lib/familiars-github
+FAMILIARS_GITHUB_HOST=127.0.0.1
+FAMILIARS_GITHUB_PORT=8080
+FAMILIARS_GITHUB_MODE=advisory
+FAMILIARS_PRESENTATION_ENABLED=false
+FAMILIARS_LLM_BASE_URL=https://api.chub.ai/v1
+FAMILIARS_LLM_MORG_MODEL=
+FAMILIARS_LLM_ZAHRA_MODEL=
+FAMILIARS_LLM_MORG_API_KEY=
+FAMILIARS_LLM_ZAHRA_API_KEY=
