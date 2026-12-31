@@ -62,12 +62,14 @@ python3 -m venv .venv
 ```
 
 For local core development, install a sibling checkout with `.venv/bin/pip install ../morg`
-instead. Tests also accept `FAMILIARS_CORE_PATH=/path/to/morg/python`. The suite itself uses fake
-GitHub/provider transports and makes no external network calls; with pytest already on the path,
-plain `python3 -m pytest` works from this directory because `tests/conftest.py` puts `src` and
-the core checkout on `sys.path`. See
-[CORE_DEPENDENCY.md](docs/CORE_DEPENDENCY.md) for the update process; personality changes are not
-propagated automatically or in real time.
+instead. Tests also accept `FAMILIARS_CORE_PATH=/path/to/morg/python`. The suite uses fake
+GitHub/provider systems and makes no external network calls.
+`tests/test_loopback_integration.py` additionally exercises real HTTP webhook ingress, JWT and
+installation authentication, REST transport, the worker, Checks/comments, and replay against a
+loopback GitHub server; **no public webhook URL is required**. With pytest already on the path,
+plain `python3 -m pytest` works from this directory because `tests/conftest.py` puts `src` and the
+core checkout on `sys.path`. See [CORE_DEPENDENCY.md](docs/CORE_DEPENDENCY.md) for the update
+process; personality changes are not propagated automatically or in real time.
 
 ## Run locally (after your own App registration)
 
