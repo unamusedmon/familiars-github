@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import sqlite3
+from contextlib import closing
 
 from factories import pull_payload
 
@@ -67,14 +68,12 @@ def test_exact_redelivery_requeues_only_a_failed_delivery(tmp_path):
     app, store = application(tmp_path)
     body = json.dumps(pull_payload()).encode()
     assert app.handle(signed_headers(body), body)[0] == 202
-    sqlite3.connect(store.path).execute(
-        "UPDATE deliveries SET status='failed',attempts=5"
-    ).connection.commit()
+    with closing(sqlite3.connect(store.path)) as db, db:
+        db.execute("UPDATE deliveries SET status='failed',attempts=5")
     status, response = app.handle(signed_headers(body), body)
     assert status == 202 and response["status"] == "requeued"
-    row = sqlite3.connect(store.path).execute(
-        "SELECT status,attempts FROM deliveries"
-    ).fetchone()
+    with closing(sqlite3.connect(store.path)) as db:
+        row = db.execute("SELECT status,attempts FROM deliveries").fetchone()
     assert row == ("pending", 0)
     assert app.handle(signed_headers(body), body)[1]["status"] == "duplicate"
 
@@ -85,9 +84,8 @@ def test_raw_payload_and_secret_markers_are_not_persisted(tmp_path):
     payload["private_marker"] = "do-not-persist-this-value"
     body = json.dumps(payload).encode()
     assert app.handle(signed_headers(body), body)[0] == 202
-    row = sqlite3.connect(store.path).execute(
-        "SELECT targets_json,payload_hash FROM deliveries"
-    ).fetchone()
+    with closing(sqlite3.connect(store.path)) as db:
+        row = db.execute("SELECT targets_json,payload_hash FROM deliveries").fetchone()
     assert "do-not-persist-this-value" not in row[0]
     assert "do-not-persist-this-value" not in store.path.read_bytes().decode("latin1")
     assert len(row[1]) == 64

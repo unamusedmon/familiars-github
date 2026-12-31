@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 import stat
+from contextlib import closing
 
 import pytest
 from conftest import finding, make_target
@@ -59,9 +60,8 @@ def test_author_history_crosses_repositories_and_deduplicates_findings(tmp_path)
     assert reopened.repeated_rules(second, {"syntax-error"}) == {"syntax-error"}
     assert len(reopened.history("github-id:42")) == 1
 
-    columns = {
-        row[1] for row in sqlite3.connect(store.path).execute("PRAGMA table_info(findings)")
-    }
+    with closing(sqlite3.connect(store.path)) as db:
+        columns = {row[1] for row in db.execute("PRAGMA table_info(findings)")}
     assert "path" not in columns and "message" not in columns and "patch" not in columns
 
 

@@ -7,6 +7,7 @@ import json
 import sqlite3
 import threading
 import time
+from contextlib import closing
 from pathlib import Path
 
 from conftest import make_target
@@ -121,9 +122,10 @@ def test_worker_completes_and_sanitizes_terminal_errors(tmp_path):
     wait_for(lambda: database_status(store.path, "e" * 8) == "failed")
     worker.stop()
     worker.join(timeout=2)
-    row = sqlite3.connect(store.path).execute(
-        "SELECT last_error FROM deliveries WHERE delivery_id=?", ("e" * 8,),
-    ).fetchone()
+    with closing(sqlite3.connect(store.path)) as db:
+        row = db.execute(
+            "SELECT last_error FROM deliveries WHERE delivery_id=?", ("e" * 8,),
+        ).fetchone()
     assert row[0] == "RuntimeError"
     assert "sensitive-provider-detail" not in row[0]
 
@@ -160,9 +162,10 @@ def test_retry_state_failure_recovers_the_exact_delivery_before_health_recovers(
 
 
 def database_status(path: Path, delivery_id="d" * 8):
-    return sqlite3.connect(path).execute(
-        "SELECT status FROM deliveries WHERE delivery_id=?", (delivery_id,),
-    ).fetchone()[0]
+    with closing(sqlite3.connect(path)) as db:
+        return db.execute(
+            "SELECT status FROM deliveries WHERE delivery_id=?", (delivery_id,),
+        ).fetchone()[0]
 
 
 def wait_for(predicate):
