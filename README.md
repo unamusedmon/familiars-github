@@ -91,9 +91,10 @@ The default listener is `127.0.0.1:8080`. Use an HTTPS reverse proxy for GitHub 
   After creating `.env` and `github-app.pem`, make the PEM readable by container UID/GID 10001
   (the deployment guide gives the `chown`/`chmod` commands), then run
   `docker compose up --build -d` yourself.
-- **systemd:** see the annotated installation commands in
-  [docs/GITHUB_APP.md](docs/GITHUB_APP.md), `deploy/familiars-github.service`, and
-  `deploy/environment.example`.
+- **systemd:** after App registration, `deploy/install-systemd.sh` provides a user-run sudo
+  installer that preserves secrets, validates configuration, and starts only with `--start`.
+  See [docs/GITHUB_APP.md](docs/GITHUB_APP.md), `deploy/familiars-github.service`, and
+  `deploy/environment.example` for the guided and manual installation options.
 
 Both examples publish only loopback HTTP and expect a TLS reverse proxy. Run exactly one service
 per data directory; an OS lock prevents overlapping recovery. Back up the persistent data

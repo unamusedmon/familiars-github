@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,3 +30,14 @@ def test_core_dependency_uses_an_immutable_git_revision():
         r"morg @ git\+https://github\.com/unamusedmon/morg\.git@[0-9a-f]{40}",
         requirements[0],
     )
+
+
+def test_systemd_installer_has_valid_syntax_and_opt_in_start():
+    installer = ROOT / "deploy/install-systemd.sh"
+    subprocess.run(["bash", "-n", str(installer)], check=True, capture_output=True)
+    result = subprocess.run([str(installer)], capture_output=True, text=True, check=False)
+    assert result.returncode == 2
+    assert "Usage:" in result.stderr and "--start" in result.stderr
+    text = installer.read_text()
+    assert "START=0" in text and "if (( START )); then" in text
+    assert 'cat "$ENV_FILE"' not in text

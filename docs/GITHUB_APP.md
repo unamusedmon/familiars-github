@@ -183,7 +183,28 @@ To supply an existing core config, add a read-only bind mount from your private 
 
 ## 5C. Run with systemd
 
-Review paths and the unit before running these administrative commands:
+After registering the App, the simplest installation is the reviewed helper (replace the example
+App ID, PEM path, and owner):
+
+```bash
+sudo /path/to/familiars-github/deploy/install-systemd.sh \
+  123456 /path/to/github-app.pem unamusedmon
+```
+
+The helper uses the repository's mode-0600 `.env` when present, or generates independent webhook
+and marker secrets. On reruns it preserves the existing `/etc/familiars-github.env` secrets while
+updating the App ID, owner, and PEM path. It installs the pinned core and adapter, validates the
+real application settings, and verifies the unit. It does **not** start or restart the service
+unless you append `--start`; that flag also restarts an already-running service and checks loopback
+health. After configuring HTTPS, start an installed-but-stopped service with:
+
+```bash
+sudo systemctl enable --now familiars-github
+```
+
+The script never prints environment values or asks for credentials. Review its paths and the unit
+before running it. The manual equivalent remains available below:
+
 
 ```bash
 sudo useradd --system --home /var/lib/familiars-github \
