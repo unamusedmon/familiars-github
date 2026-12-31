@@ -5,14 +5,15 @@
 `morg` is the canonical, independently evolving personality and deterministic-review project.
 This adapter imports it; it does not contain a second copy of Morg or Zahra. The portable and
 GitHub packages therefore receive personality changes only when their core dependency is
-deliberately updated.
+deliberately updated. Presentation templates are imported directly from
+`morg.presentation.PRESENTATION_TEMPLATES`; the adapter has no second template catalog.
 
 ## Reproducible installation
 
 The core currently has no release tags, so `requirements/core.txt` pins this full Git commit:
 
 ```text
-06828998bef5b4898357567394a4870d22edde77
+a7feb480573054bb5d4028bd98f894036c8ee413
 ```
 
 A commit pin is reproducible even while the core's package version remains `0.1.0`. Do not replace

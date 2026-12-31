@@ -6,14 +6,20 @@ import time
 
 from conftest import make_changes, make_target
 from familiars.config import Config
+from morg.presentation import PRESENTATION_TEMPLATES
 
 from familiars_portable.engine import ReviewEngine
 from familiars_portable.presentation import (
+    TEMPLATES,
     OpenAIPresentationLayer,
     PresentationConfig,
     PresentationItem,
     render_presentation,
 )
+
+
+def test_template_catalog_is_the_canonical_shared_object():
+    assert TEMPLATES is PRESENTATION_TEMPLATES
 
 
 def enabled_config():

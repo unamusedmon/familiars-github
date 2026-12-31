@@ -92,15 +92,15 @@ The requested response is:
 }
 ```
 
-Allowed templates are `core` plus a fixed set per character. Examples of the core-rendered forms
-are:
+Allowed templates are `core` plus a fixed set per character, imported from the canonical
+`morg.presentation.PRESENTATION_TEMPLATES` catalog. Examples of the core-rendered forms are:
 
 | Character | Template | Rendering |
 |---|---|---|
 | Morg | `question` | `Morg considers {rule}. Morg asks about the deterministic evidence: {message}` |
 | Morg | `statement` | `Morg notes {rule}. The deterministic evidence remains: {message}` |
-| Zahra | `question` | `Could we look at {rule} together? The deterministic note says: {message}` |
-| Zahra | `note` | `A gentle note about {rule}: {message}` |
+| Zahra | `question` | `*fidgets with her sleeve* ...could we look at {rule} together? The deterministic note says: {message}` |
+| Zahra | `note` | `*tucks her hair back* ...just a small note about {rule}: {message}` |
 | Either | `core` | The unchanged deterministic message |
 
 `{rule}` and `{message}` come from the core finding; the core message remains verbatim inside the

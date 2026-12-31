@@ -20,6 +20,7 @@ from typing import Protocol, cast
 
 from familiars import checks, llm
 from familiars.render import clean
+from morg.presentation import PRESENTATION_TEMPLATES
 
 DEFAULT_BASE_URL = "https://api.chub.ai/v1"
 MAX_RESPONSE_BYTES = 1_000_000
@@ -28,16 +29,7 @@ MAX_PRESENTATION_CHARS = 500
 MAX_FINDINGS_PER_CHARACTER = 50
 MAX_OUTSTANDING_REQUESTS = 2
 
-TEMPLATES = {
-    "morg": {
-        "question": "Morg considers {rule}. Morg asks about the deterministic evidence: {message}",
-        "statement": "Morg notes {rule}. The deterministic evidence remains: {message}",
-    },
-    "zahra": {
-        "question": "Could we look at {rule} together? The deterministic note says: {message}",
-        "note": "A gentle note about {rule}: {message}",
-    },
-}
+TEMPLATES: dict[str, dict[str, str]] = PRESENTATION_TEMPLATES
 
 PRESENTATION_RULES = """
 You are presenting deterministic Familiars findings, not performing a review.
